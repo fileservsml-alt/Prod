@@ -1,0 +1,101 @@
+body {
+	font: 10px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+	width: 900px;
+	min-height: 100vh;
+}
+
+.form {
+	width: 100%;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+.col {
+	float: left;
+	width: 20%;
+}
+
+.coll {
+	text-align: left;
+	float: left;
+	width: 20%;
+}
+
+.colc {
+	text-align: center;
+	float: left;
+	width: 20%;
+}
+
+.colr {
+	text-align: right;
+	float: left;
+	width: 20%;
+}
+
+/* Remove extra left and right margins, due to padding */
+.row {
+	margin: 0 - 5px;
+}
+
+/* Clear floats after the columns */
+.row:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+/* Responsive columns */
+@media screen and (max-width: 1000px) {
+	.col {
+		width: 100%;
+		display: block;
+		margin-bottom: 20px;
+	}
+}
+
+/* Style the counter cards */
+.card {
+	background-color:rgb(176, 224, 252);
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+	text-align: center;
+}
+
+.result p{
+	margin: 0;
+	padding: 7px 10px;
+	border: 1px solid #CCCCCC;
+	border-top: none;
+	cursor: pointer;
+}
+
+.result p:hover{
+	background: #f2f2f2;
+}
+
+tr:nth-child(even) {
+	background-color: #D6EEEE;
+}
+
+th, td {
+	padding-top: 5px;
+	padding-bottom: 5px;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+th {
+	background-color: #D6EEEE;
+	text-align: center;
+	font: 16px sans-serif;
+}
+
+table, th, td {
+	border: 1px solid black;
+}

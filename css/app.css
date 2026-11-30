@@ -1,0 +1,323 @@
+/* =============================================================================
+   app.css — folha de estilo única da aplicação (Produção SML)
+
+   Carregada no fim do header.php, por isso prevalece sobre o Bootstrap.
+
+   TEMAS (cor de cabeçalhos de tabela, barra do menu e títulos)
+     O tema de cada página é escolhido no header.php (array $temas).
+     Aqui só se definem as cores. Para mudar uma cor, altere --tema (claro)
+     e --tema-escuro (modo escuro) do tema respetivo.
+
+   MODO ESCURO
+     html[data-bs-theme="dark"]  (botão no menu; guardado em localStorage)
+   ============================================================================= */
+
+/* ---------- 1. Variáveis ------------------------------------------------------ */
+:root {
+    --fundo:        #f4f6f9;
+    --superficie:   #ffffff;
+    --superficie-2: #f8f9fa;
+    --texto:        #212529;
+    --texto-suave:  #6c757d;
+    --borda:        #dee2e6;
+    --borda-input:  #ced4da;
+    --link:         #0d6efd;
+    --sombra:       0 2px 10px rgba(0, 0, 0, 0.10);
+
+    /* tema por omissão = Cargas */
+    --tema:         #87bbf0;
+    --tema-suave:   #f0f7ff;
+    --tema-texto:   #ffffff;
+}
+html[data-tema="malotes"]   { --tema: #9a85d8; --tema-suave: #f3f0fb; }
+html[data-tema="rolaria"]   { --tema: #5fbf7f; --tema-suave: #eef9f2; }
+html[data-tema="entidades"] { --tema: #4fc1c1; --tema-suave: #ebf8f8; }
+
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --fundo:        #14181d;
+    --superficie:   #1e242b;
+    --superficie-2: #262d35;
+    --texto:        #e4e8ec;
+    --texto-suave:  #9aa5b1;
+    --borda:        #353d46;
+    --borda-input:  #444d57;
+    --link:         #6ea8fe;
+    --sombra:       0 2px 10px rgba(0, 0, 0, 0.45);
+
+    --tema:         #2f5f8f;
+    --tema-suave:   #1f2f40;
+}
+html[data-bs-theme="dark"][data-tema="malotes"]   { --tema: #5b4b97; --tema-suave: #2a2540; }
+html[data-bs-theme="dark"][data-tema="rolaria"]   { --tema: #2f7a4b; --tema-suave: #1f3328; }
+html[data-bs-theme="dark"][data-tema="entidades"] { --tema: #2a7f7f; --tema-suave: #1e3434; }
+
+/* FullCalendar v6 */
+html[data-bs-theme="dark"] {
+    --fc-page-bg-color:    var(--superficie);
+    --fc-neutral-bg-color: var(--superficie-2);
+    --fc-neutral-text-color: var(--texto-suave);
+    --fc-border-color:     var(--borda);
+    --fc-today-bg-color:   rgba(255, 255, 255, 0.07);
+    --fc-list-event-hover-bg-color: var(--superficie-2);
+}
+
+/* ---------- 2. Base ----------------------------------------------------------- */
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+a { color: var(--link); }
+html[data-bs-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.list-group-item) {
+    color: var(--link);
+}
+
+/* Espaçamento padrão do conteúdo principal (todas as páginas iguais) */
+body > .container {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+body > .container-fluid,
+.main-container {
+    padding: 1rem 1.25rem 2rem;
+}
+
+/* Títulos de página */
+h1, h2 { font-weight: 600; margin-bottom: 1rem; }
+.container > h1, .container > h2,
+.container-fluid > h1, .container-fluid > h2,
+form > h1, form > h2, .row > h1, .row > h2 {
+    border-left: 4px solid var(--tema);
+    padding-left: 0.6rem;
+}
+
+label { margin-bottom: 0.25rem; }
+
+/* ---------- 3. Menu ----------------------------------------------------------- */
+.navbar.bg-light {
+    background-color: var(--superficie) !important;
+    border-bottom: 3px solid var(--tema);
+}
+/* menu fixo no topo: não acompanha o deslocamento da página */
+body > .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+html { scroll-padding-top: 5rem; }
+.navbar-light .navbar-nav .nav-link,
+.navbar-light .navbar-brand { color: var(--texto); }
+.dropdown-menu {
+    background-color: var(--superficie);
+    border-color: var(--borda);
+    color: var(--texto);
+}
+.dropdown-item { color: var(--texto); }
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--superficie-2);
+    color: var(--texto);
+}
+html[data-bs-theme="dark"] .navbar-brand img {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+.navbar-toggler { border-color: var(--borda); }
+html[data-bs-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- 4. Tabelas -------------------------------------------------------- */
+/* Um único aspeto para todas as tabelas .table, independentemente das classes
+   Bootstrap usadas (striped / bordered / light / dark são neutralizadas). */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+    --bs-table-striped-bg: transparent;
+    --bs-table-striped-color: var(--texto);
+    --bs-table-hover-bg: var(--tema-suave);
+    --bs-table-hover-color: var(--texto);
+    color: var(--texto);
+    border-color: var(--borda);
+    font-size: 13px;
+}
+.table > :not(caption) > * > * {
+    padding: 10px;
+    vertical-align: middle;
+    border-bottom-color: var(--borda);
+}
+.table-sm > :not(caption) > * > * { padding: 6px 8px; }
+
+/* sem bordas verticais (as tabelas com .table-bordered ficam iguais às outras) */
+.table-bordered > :not(caption) > * { border-width: 0; }
+.table-bordered > :not(caption) > * > * { border-width: 0 0 1px; }
+
+/* cabeçalho = cor do tema */
+.table > thead > tr > th,
+.table > thead > tr > td {
+    background-color: var(--tema);
+    color: var(--tema-texto);
+    border-color: var(--tema);
+    font-weight: 600;
+}
+.table > thead > tr > th a { color: inherit; }
+
+/* destaque ao passar o rato */
+.table-hover > tbody > tr:hover > *,
+.table-container .table > tbody > tr:hover > * {
+    --bs-table-accent-bg: var(--tema-suave);
+    background-color: var(--tema-suave);
+    color: var(--texto);
+}
+
+/* contentor das listagens */
+.table-container {
+    background: var(--superficie);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+.table-container .table { margin-bottom: 0; }
+.table-container .table > :not(caption) > * > * { white-space: nowrap; }
+
+/* ---------- 5. Cartões, listas, separadores ----------------------------------- */
+.card {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+}
+.card-header, .card-footer {
+    background-color: var(--superficie-2);
+    border-color: var(--borda);
+}
+.list-group-item {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+.nav-tabs { border-bottom-color: var(--borda); }
+.nav-tabs .nav-link { color: var(--link); }
+.nav-tabs .nav-link:hover { border-color: var(--borda) var(--borda) var(--borda); }
+.nav-tabs .nav-link.active {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda) var(--borda) var(--superficie);
+}
+.page-link {
+    background-color: var(--superficie);
+    border-color: var(--borda);
+    color: var(--link);
+}
+.page-item.active .page-link {
+    background-color: var(--tema);
+    border-color: var(--tema);
+    color: var(--tema-texto);
+}
+.page-item.disabled .page-link {
+    background-color: var(--superficie-2);
+    border-color: var(--borda);
+}
+
+/* utilitários Bootstrap que têm cor fixa */
+.bg-light { background-color: var(--superficie-2) !important; }
+.bg-white { background-color: var(--superficie) !important; }
+.text-muted { color: var(--texto-suave) !important; }
+.border, .border-top, .border-bottom, .border-start, .border-end { border-color: var(--borda) !important; }
+hr { border-color: var(--borda); }
+
+/* ---------- 6. Formulários e janelas ------------------------------------------ */
+.form-control, .form-select {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda-input);
+}
+.form-control:disabled, .form-control[readonly], .form-select:disabled {
+    background-color: var(--superficie-2);
+    color: var(--texto-suave);
+}
+.form-control::placeholder { color: var(--texto-suave); opacity: 0.8; }
+.input-group-text {
+    background-color: var(--superficie-2);
+    color: var(--texto);
+    border-color: var(--borda-input);
+}
+.form-check-input { background-color: var(--superficie); border-color: var(--borda-input); }
+.form-check-input:checked { background-color: var(--tema); border-color: var(--tema); }
+.result p { border-color: var(--borda); background-color: var(--superficie); color: var(--texto); }
+.result p:hover { background-color: var(--superficie-2); }
+
+.modal-content {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+.modal-header, .modal-footer { border-color: var(--borda); }
+html[data-bs-theme="dark"] .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+html[data-bs-theme="dark"] .progress { background-color: var(--superficie-2); }
+
+/* ---------- 7. Cores de estado/linha: texto sempre escuro --------------------- */
+.estado-1, .estado-2, .estado-3, .estado-4, .estado-5, .estado-6, .estado-7, .estado-8, .estado-9, .estado-10,
+.linha-1, .linha-2, .linha-3, .linha-4, .linha-5, .linha-6 { color: #1a1a1a; }
+.linha-5, .linha-6 { color: #ffffff; }
+/* dentro das linhas coloridas o texto e as ligações herdam a cor da linha */
+.post-outer[class*=" estado-"] .post-title,
+.post-outer[class*=" linha-"] .post-title { color: inherit; }
+html[data-bs-theme="dark"] .linha-1 a, html[data-bs-theme="dark"] .linha-2 a,
+html[data-bs-theme="dark"] .linha-3 a, html[data-bs-theme="dark"] .linha-4 a,
+html[data-bs-theme="dark"] .estado-4 a, html[data-bs-theme="dark"] .estado-5 a,
+html[data-bs-theme="dark"] .estado-6 a, html[data-bs-theme="dark"] .estado-7 a,
+html[data-bs-theme="dark"] .estado-10 a { color: #0a3a8a !important; }
+
+/* ---------- 8. Modo escuro: componentes sem variáveis ------------------------- */
+html[data-bs-theme="dark"] .alert-success   { background-color: #16301f; color: #a8e0bc; border-color: #1f4a2e; }
+html[data-bs-theme="dark"] .alert-danger    { background-color: #3a1a1f; color: #f1aeb5; border-color: #5a252c; }
+html[data-bs-theme="dark"] .alert-warning   { background-color: #3a2f10; color: #ffda6a; border-color: #5a4818; }
+html[data-bs-theme="dark"] .alert-info      { background-color: #102f3a; color: #6edff6; border-color: #1a4a5a; }
+html[data-bs-theme="dark"] .alert-primary   { background-color: #14263f; color: #9ec5fe; border-color: #1f3d66; }
+html[data-bs-theme="dark"] .alert-secondary { background-color: #26292d; color: #c4c8cb; border-color: #3a3f44; }
+html[data-bs-theme="dark"] .alert-light     { background-color: #2a3036; color: #e4e8ec; border-color: #3a3f44; }
+
+/* linhas de tabela com estado (table-success, ...) */
+html[data-bs-theme="dark"] .table-success   { --bs-table-bg: #1b3a29; --bs-table-hover-bg: #22472f; color: #d1e7dd; }
+html[data-bs-theme="dark"] .table-danger    { --bs-table-bg: #43202a; --bs-table-hover-bg: #52272f; color: #f5c2c7; }
+html[data-bs-theme="dark"] .table-warning   { --bs-table-bg: #433a1a; --bs-table-hover-bg: #52471f; color: #ffe69c; }
+html[data-bs-theme="dark"] .table-info      { --bs-table-bg: #153b46; --bs-table-hover-bg: #1b4a58; color: #b6effb; }
+html[data-bs-theme="dark"] .table-primary   { --bs-table-bg: #1b2f4d; --bs-table-hover-bg: #223a5e; color: #cfe2ff; }
+html[data-bs-theme="dark"] .table-secondary { --bs-table-bg: #2b3036; --bs-table-hover-bg: #343a40; color: #d3d6d8; }
+html[data-bs-theme="dark"] .table-light     { --bs-table-bg: #2b3036; color: var(--texto); }
+html[data-bs-theme="dark"] .table-success > *, html[data-bs-theme="dark"] .table-danger > *,
+html[data-bs-theme="dark"] .table-warning > *, html[data-bs-theme="dark"] .table-info > *,
+html[data-bs-theme="dark"] .table-primary > *, html[data-bs-theme="dark"] .table-secondary > * { color: inherit; }
+
+/* jQuery UI */
+.ui-widget-content {
+    background: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+.ui-state-highlight {
+    background: var(--superficie-2);
+    border-color: var(--borda);
+    color: var(--texto);
+}
+html[data-bs-theme="dark"] .ui-menu .ui-menu-item-wrapper { color: var(--texto); }
+html[data-bs-theme="dark"] .ui-state-active,
+html[data-bs-theme="dark"] .ui-menu-item .ui-state-active {
+    background: var(--tema);
+    border-color: var(--tema);
+    color: #ffffff;
+}
+
+/* botão de alternar tema */
+#theme-toggle { line-height: 1; }
+
+/* ---------- 9. Impressão: sempre com cores claras ----------------------------- */
+@media print {
+    html[data-bs-theme="dark"] {
+        --fundo: #ffffff; --superficie: #ffffff; --superficie-2: #f8f9fa;
+        --texto: #212529; --texto-suave: #6c757d; --borda: #dee2e6; --borda-input: #ced4da;
+        --link: #0d6efd; --sombra: none;
+    }
+    #theme-toggle { display: none !important; }
+}
