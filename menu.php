@@ -133,6 +133,7 @@ if ($result_alerta = mysqli_query($link, $sql_alerta)) {
                         <ul class="dropdown-menu">
                             <li class="dropend"><a class="nav-link dropdown-item" href="madeirasemcliente.php">Madeira sem Cliente</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="resumoprod.php">Resumo de Produção Diária</a></li>
+                            <li class="dropend"><a class="nav-link dropdown-item" href="casca.php">Casca</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="rolaria_stats.php">Estatíticas Rolaria/Certificação</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="inventario_mensal.php">Inventário</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="optimizacao.php">Optimização de Rolaria</a></li>
