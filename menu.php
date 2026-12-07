@@ -135,7 +135,8 @@ if ($result_alerta = mysqli_query($link, $sql_alerta)) {
                             <li class="dropend"><a class="nav-link dropdown-item" href="resumoprod.php">Resumo de Produção Diária</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="casca.php">Casca</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="rolaria_stats.php">Estatíticas Rolaria/Certificação</a></li>
-                            <li class="dropend"><a class="nav-link dropdown-item" href="inventario_mensal.php">Inventário</a></li>
+                            <li class="dropend"><a class="nav-link dropdown-item" href="inventario.php">Inventário</a></li>
+                            <li class="dropend"><a class="nav-link dropdown-item" href="inventario_mensal.php">Inventário Mensál</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="optimizacao.php">Optimização de Rolaria</a></li>
                             <li class="dropend"><a class="nav-link dropdown-item" href="layoutmalotes.php">Layout dos Malotes</a></li>
                             <?php if (podeVerTestes()): ?>

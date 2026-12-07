@@ -9,6 +9,8 @@
 // - Locking FOR UPDATE
 
 require_once 'config.php';
+checkAuth();
+requerNivel(NIVEL_ADMIN);
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
